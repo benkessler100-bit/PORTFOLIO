@@ -27,7 +27,7 @@ PAGE = ROOT / "index.html"
 OUT = ROOT / "sitemap.xml"
 SITE = "https://chenkessler.com/"
 IMG = "assets/v3/img/"
-LASTMOD = "2026-08-16"
+LASTMOD = "2026-09-10"
 
 
 def pad(n: int) -> str:

@@ -382,6 +382,7 @@ section{position:relative}
 
 .verts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(660px,52%)}
 .verts.n5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}
+.verts.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:min(990px,78%)}
 .media img,.media video,.vid video{width:100%;height:100%;object-fit:cover;background:#0c1611}
 .ar-11{aspect-ratio:1}
 .ar-34{aspect-ratio:3/4}
@@ -414,6 +415,16 @@ section{position:relative}
   text-transform:uppercase;font-weight:600;color:#f6f4ee;text-shadow:0 1px 10px rgba(0,0,0,.75);
   pointer-events:none;
 }
+/* A reel that autoplays muted and hands its soundtrack over on click. The badge
+   sits top-right so it never collides with the caption, even on a phone tile. */
+.vid[data-sound]{cursor:pointer}
+.vid .snd{
+  position:absolute;top:9px;right:9px;width:clamp(26px,2.2vw,32px);aspect-ratio:1;border-radius:50%;
+  background:rgba(12,22,17,.55);color:#f6f4ee;display:grid;place-items:center;pointer-events:none;
+}
+.vid .snd svg{width:55%;height:55%}
+.vid .snd .on,.vid.sound .snd .off{display:none}
+.vid.sound .snd .on{display:block}
 
 /* ---------- brand logo wall ---------- */
 .collab{display:grid;gap:clamp(18px,2.6vw,40px);padding-block:clamp(34px,4.4vw,74px)}
@@ -565,6 +576,7 @@ section{position:relative}
   /* the 52% cap is a desktop measure; on a phone it left 85px-wide players */
   .verts{max-width:none}
   .verts.n5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .verts.n3{max-width:none}
   .collab{grid-template-columns:1fr}
   /* two-up rather than three, so the stills stay large and every row fills */
   .g4{grid-template-columns:repeat(2,1fr)}
@@ -708,6 +720,7 @@ picture{display:contents}
 [dir="rtl"] .xp li{padding-left:0;padding-right:20px}
 [dir="rtl"] .xp li::before{left:auto;right:0}
 [dir="rtl"] .vid .tag{left:auto;right:12px}
+[dir="rtl"] .vid .snd{right:auto;left:9px}
 /* the play triangle points along playback, not along the text */
 [dir="rtl"] .vid .play::before{margin-left:0;margin-right:.1em}
 [dir="rtl"] .foot .rows,
@@ -1027,13 +1040,25 @@ picture{display:contents}
 
     <article class="piece rv">
       <div class="piece-head">
-        <h3 class="dsp">Master Grill · Malka<span class="lat">Vertical brand films</span></h3>
-        <p>Built for the feed — a chef at the pass, and a jewellery brand on location.</p>
+        <h3 class="dsp">AMRODENT<span class="lat">Brand film · 1:13</span></h3>
+        <p>A dental clinic, from the first consultation to the final result — shot, cut and graded.</p>
+      </div>
+      <div class="vid player ar-169" data-src="assets/v3/video/amrodent.mp4">
+        <video poster="assets/v3/video/posters/amrodent.jpg" playsinline controls preload="none"></video>
+        <div class="play"></div>
+      </div>
+    </article>
+
+    <article class="piece rv">
+      <div class="piece-head">
+        <h3 class="dsp">Master Grill · Malka · Abba Hotel<span class="lat">Vertical brand films</span></h3>
+        <p>Built for the feed — a chef at the pass, a jewellery brand on location, and a night at a Tel Aviv hotel.</p>
         <div class="client"><i style="-webkit-mask-image:url('assets/v3/img/logos/malka-jewlery-barnd.png');mask-image:url('assets/v3/img/logos/malka-jewlery-barnd.png')"></i></div>
       </div>
-      <div class="media verts">
-        <div class="vid ar-916" data-src="assets/v3/video/grill-chef.mp4"><video poster="assets/v3/video/posters/grill-chef.jpg" playsinline controls preload="none"></video><div class="play"></div><div class="tag">Master grill</div></div>
-        <div class="vid ar-916" data-src="assets/v3/video/malka.mp4"><video poster="assets/v3/video/posters/malka.jpg" muted loop playsinline preload="none"></video><div class="play"></div><div class="tag">Malka jewelry</div></div>
+      <div class="media verts n3" data-autoplay="always">
+        <div class="vid ar-916" data-src="assets/v3/video/grill-chef.mp4" data-sound><video poster="assets/v3/video/posters/grill-chef.jpg" muted loop playsinline preload="none"></video><div class="play"></div><div class="tag">Master grill</div><div class="snd" aria-hidden="true"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div></div>
+        <div class="vid ar-916" data-src="assets/v3/video/malka.mp4" data-sound><video poster="assets/v3/video/posters/malka.jpg" muted loop playsinline preload="none"></video><div class="play"></div><div class="tag">Malka jewelry</div><div class="snd" aria-hidden="true"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div></div>
+        <div class="vid ar-916" data-src="assets/v3/video/abba-hotel.mp4" data-sound><video poster="assets/v3/video/posters/abba-hotel.jpg" muted loop playsinline preload="none"></video><div class="play"></div><div class="tag">Abba Hotel</div><div class="snd" aria-hidden="true"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div></div>
       </div>
     </article>
 
@@ -1051,11 +1076,11 @@ picture{display:contents}
 
     <article class="piece rv">
       <div class="piece-head">
-        <h3 class="dsp">Fashion<span class="lat">Chicode · Campaign stills</span></h3>
-        <p>Campaign stills — streetwear shot on the street, in the light it was made for.</p>
+        <h3 class="dsp">Fashion<span class="lat">Money Tree · Chicode · Campaign stills</span></h3>
+        <p>Campaign stills — on the court and on the street, in the light they were made for.</p>
         <div class="client"><i style="-webkit-mask-image:url('assets/v3/img/logos/chicode-mens-fasion.png');mask-image:url('assets/v3/img/logos/chicode-mens-fasion.png')"></i><i style="-webkit-mask-image:url('assets/v3/img/logos/makisu-sushi.png');mask-image:url('assets/v3/img/logos/makisu-sushi.png')"></i></div>
       </div>
-      <div class="media g3" data-seq="fashion/fashion|1-6" data-ar="ar-34"></div>
+      <div class="media justg" data-shots="fashion/fashion|9:0.6667,10:0.6667,11:0.6667,12:0.6667,1:0.8000,2:0.8000,3:0.8000,4:0.6667,5:0.6667,6:0.6667"></div>
     </article>
   </div>
 </section>
@@ -1068,6 +1093,17 @@ picture{display:contents}
       <span class="sub">Clips · Shows · Dance</span>
     </div>
 
+    <article class="piece rv">
+      <div class="piece-head">
+        <h3 class="dsp"><span class="he" lang="he" dir="rtl">דור שמר</span><span class="ltr-name">Dor Shemer</span><span class="lat">Tmuna Bli Shem · Music video · 3:31</span></h3>
+        <p>Shot, cut and graded to sit with the record.</p>
+      </div>
+      <div class="vid player ar-169" data-src="assets/v3/video/dor-shemer-v2.mp4">
+        <video poster="assets/v3/video/posters/dor-shemer-v2.jpg" playsinline controls preload="none"></video>
+        <div class="play"></div>
+      </div>
+    </article>
+
     <article class="piece rv" style="padding-bottom:clamp(34px,5vw,80px)">
       <div class="piece-head">
         <h3 class="dsp">Dan Odiz<span class="lat">Dance performance · 1:29</span></h3>
@@ -1079,17 +1115,6 @@ picture{display:contents}
         <div class="play"></div>
       </div>
       <div class="media g3" data-seq="live/live|3-8" data-ar="ar-34"></div>
-    </article>
-
-    <article class="piece rv">
-      <div class="piece-head">
-        <h3 class="dsp"><span class="he" lang="he" dir="rtl">דור שמר</span><span class="ltr-name">Dor Shemer</span><span class="lat">Tmuna Bli Shem · Music video · 3:31</span></h3>
-        <p>Shot, cut and graded to sit with the record.</p>
-      </div>
-      <div class="vid player ar-169" data-src="assets/v3/video/dor-shemer.mp4">
-        <video poster="assets/v3/video/posters/dor-shemer.jpg" playsinline controls preload="none"></video>
-        <div class="play"></div>
-      </div>
     </article>
 
     <article class="piece rv">
@@ -1114,7 +1139,7 @@ picture{display:contents}
   <div class="wrap">
     <div class="head rv">
       <h2 class="dsp">Stills</h2>
-      <span class="sub">Portrait · Travel</span>
+      <span class="sub">Portrait · Travel · Real Estate</span>
     </div>
 
     <article class="piece rv">
@@ -1137,6 +1162,14 @@ picture{display:contents}
         <div class="vid ar-169" data-src="assets/v3/video/travel-japan.mp4"><video poster="assets/v3/video/posters/travel-japan.jpg" muted loop playsinline preload="none"></video><div class="play"></div><div class="tag">Japan — video postcard</div></div>
       </div>
       <div class="media justg" data-shots="travel/travel|1:0.6667,4:1.5000,7:1.2509,10:1.5000,11:0.6683,17:1.5000,21:0.6661,23:0.8006,26:0.8089,27:0.6667,34:0.8000,38:2.0000,41:0.6667,44:0.8000,46:2.0000,49:1.2500,50:2.0000,55:1.5000"></div>
+    </article>
+
+    <article class="piece rv">
+      <div class="piece-head">
+        <h3 class="dsp">Real Estate<span class="lat">Abba Hotel · AMRODENT</span></h3>
+        <p>Rooms and spaces in clean, even light — a hotel in Tel Aviv–Yafo and a dental clinic.</p>
+      </div>
+      <div class="media justg" data-shots="realestate/realestate|1:1.5000,2:1.5000,3:1.5000,4:1.5000,5:1.5000,6:1.5000"></div>
     </article>
   </div>
 </section>
@@ -1265,17 +1298,20 @@ picture{display:contents}
     'Racing Championship': 'אליפות מרוצים',
     'Brand film · 0:34': 'סרט תדמית · 0:34',
     'Track coverage cut into a short championship piece.': 'צילומים מהמסלול שנערכו לסרטון אליפות קצר.',
+    'Brand film · 1:13': 'סרט תדמית · 1:13',
+    'A dental clinic, from the first consultation to the final result — shot, cut and graded.':
+      'מרפאת שיניים, מהפגישה הראשונה ועד התוצאה הסופית — צילום, עריכה וקולורציה.',
     'Vertical brand films': 'סרטי תדמית אנכיים',
-    'Built for the feed — a chef at the pass, and a jewellery brand on location.':
-      'נבנו לפיד — שף מול הכיריים, ומותג תכשיטים בלוקיישן.',
+    'Built for the feed — a chef at the pass, a jewellery brand on location, and a night at a Tel Aviv hotel.':
+      'נבנו לפיד — שף מול הכיריים, מותג תכשיטים בלוקיישן, ולילה במלון בתל אביב.',
     'Event Planner': 'הפקת אירועים',
     'Brand film · 1:40': 'סרט תדמית · 1:40',
     'A full brand film made end to end — concept, shoot, edit and grade.':
       'סרט תדמית מלא מקצה לקצה — קונספט, צילום, עריכה וקולורציה.',
     'Fashion': 'אופנה',
-    'Chicode · Campaign stills': 'Chicode · סטילס לקמפיין',
-    'Campaign stills — streetwear shot on the street, in the light it was made for.':
-      'סטילס לקמפיין — סטריטוור שצולם ברחוב, באור שבשבילו הוא נועד.',
+    'Money Tree · Chicode · Campaign stills': 'Money Tree · Chicode · סטילס לקמפיין',
+    'Campaign stills — on the court and on the street, in the light they were made for.':
+      'סטילס לקמפיין — על המגרש וברחוב, באור שבשבילו הם נועדו.',
 
     /* --- music & live --- */
     'Clips · Shows · Dance': 'קליפים · הופעות · מחול',
@@ -1290,7 +1326,7 @@ picture{display:contents}
       'טיזר לשיר, בגרסה רחבה ובגרסה אנכית, מאותו יום צילום.',
 
     /* --- stills --- */
-    'Portrait · Travel': 'פורטרט · מסעות',
+    'Portrait · Travel · Real Estate': 'פורטרט · מסעות · נדל״ן',
     'Portrait': 'פורטרט',
     'Studio & available light': 'סטודיו ואור טבעי',
     'Faces, window light, and as little setup as the frame allows.':
@@ -1299,10 +1335,15 @@ picture{display:contents}
     'Asia · eight months · 2024': 'אסיה · שמונה חודשים · 2024',
     'Eight months across Asia with a camera and no brief — drone films over the Mongolian steppe, and the stills that keep the commercial eye honest.':
       'שמונה חודשים ברחבי אסיה עם מצלמה ובלי בריף — צילומי רחפן מעל הערבה המונגולית, והסטילס ששומרים את העין המסחרית חדה.',
+    'Real Estate': 'נדל״ן',
+    'Abba Hotel · AMRODENT': 'מלון ABBA · מרפאת AMRODENT',
+    'Rooms and spaces in clean, even light — a hotel in Tel Aviv–Yafo and a dental clinic.':
+      'חדרים וחללים באור נקי ואחיד — מלון בתל אביב–יפו ומרפאת שיניים.',
 
     /* --- video captions --- */
     'Master grill': 'מאסטר גריל',
     'Malka jewelry': 'מלכה תכשיטים',
+    'Abba Hotel': 'מלון ABBA',
     'Maya — vertical cut': 'מאיה — גרסה אנכית',
     'Mongolia — the steppe': 'מונגוליה — הערבה',
     'Mongolia — the lake': 'מונגוליה — האגם',
@@ -1508,6 +1549,10 @@ picture{display:contents}
       en: 'Chicode streetwear campaign still, shot on location by Chen Kessler',
       he: 'סטילס מקמפיין הסטריטוור של Chicode, בצילום חן קסלר'
     },
+    'realestate/realestate': {
+      en: 'Interior photograph of Abba Hotel, Tel Aviv–Yafo, by Chen Kessler',
+      he: 'צילום פנים של מלון ABBA בתל אביב–יפו, מאת חן קסלר'
+    },
     'live/live': {
       en: 'Live show still from a Dan Odiz dance performance, by Chen Kessler',
       he: 'סטילס מהופעה חיה של מופע המחול של דן אודיז, מאת חן קסלר'
@@ -1531,7 +1576,14 @@ picture{display:contents}
     'portrait/portrait-06': { en: 'Studio portrait of Ron Sabri', he: 'פורטרט סטודיו של רון סברי' },
     'portrait/portrait-07': { en: 'Studio portrait of Ron Sabri', he: 'פורטרט סטודיו של רון סברי' },
     'portrait/portrait-08': { en: 'Studio portrait of Ron Sabri', he: 'פורטרט סטודיו של רון סברי' },
-    'portrait/portrait-09': { en: 'Studio portrait of Ron Sabri', he: 'פורטרט סטודיו של רון סברי' }
+    'portrait/portrait-09': { en: 'Studio portrait of Ron Sabri', he: 'פורטרט סטודיו של רון סברי' },
+    'fashion/fashion-09': { en: 'Money Tree campaign still on a clay tennis court, by Chen Kessler', he: 'סטילס מקמפיין Money Tree על מגרש טניס, בצילום חן קסלר' },
+    'fashion/fashion-10': { en: 'Money Tree campaign still on a clay tennis court, by Chen Kessler', he: 'סטילס מקמפיין Money Tree על מגרש טניס, בצילום חן קסלר' },
+    'fashion/fashion-11': { en: 'Money Tree campaign still on a clay tennis court, by Chen Kessler', he: 'סטילס מקמפיין Money Tree על מגרש טניס, בצילום חן קסלר' },
+    'fashion/fashion-12': { en: 'Money Tree campaign still on a clay tennis court, by Chen Kessler', he: 'סטילס מקמפיין Money Tree על מגרש טניס, בצילום חן קסלר' },
+    'realestate/realestate-04': { en: 'Breakfast lounge at Abba Hotel, Tel Aviv–Yafo, by Chen Kessler', he: 'לאונג׳ ארוחת הבוקר במלון ABBA, תל אביב–יפו, מאת חן קסלר' },
+    'realestate/realestate-05': { en: 'Consultation room at the AMRODENT dental clinic, by Chen Kessler', he: 'חדר ייעוץ במרפאת השיניים AMRODENT, מאת חן קסלר' },
+    'realestate/realestate-06': { en: 'Reception and waiting area at the AMRODENT dental clinic, by Chen Kessler', he: 'קבלה ואזור המתנה במרפאת השיניים AMRODENT, מאת חן קסלר' }
   };
 
   var altFor = function (key, n) {
@@ -1620,9 +1672,27 @@ picture{display:contents}
     // A leftover tail is what leaves a hole on the right of the last row, so
     // fold it back into the row before it: that row simply runs a little
     // shorter and every row still spans the full width.
+    // That only holds for a short tail. Fold a long one in and the row is
+    // crushed into a strip — ten portrait frames came out 168px tall — so when
+    // folding would sink below three quarters of the target, re-split the pair
+    // into two full-width rows as close to the target as they will go.
     if (row.length) {
-      if (rows.length) { rows[rows.length - 1] = rows[rows.length - 1].concat(row); }
-      else { rows.push(row); }
+      var prev = rows.length ? rows.pop() : [];
+      var all = prev.concat(row);
+      var hOf = function (r) {
+        return (W - gap * (r.length - 1)) / r.reduce(function (a, el) { return a + ratio(el); }, 0);
+      };
+      var best = [all];
+      if (prev.length && hOf(all) < target * 0.75) {
+        var cost = Infinity;
+        for (var k = 1; k < all.length; k++) {
+          var h1 = hOf(all.slice(0, k)), h2 = hOf(all.slice(k));
+          if (h1 > target * 1.7 || h2 > target * 1.7) { continue; }
+          var c = Math.abs(Math.log(h1 / target)) + Math.abs(Math.log(h2 / target));
+          if (c < cost) { cost = c; best = [all.slice(0, k), all.slice(k)]; }
+        }
+      }
+      rows = rows.concat(best);
     }
 
     rows.forEach(function (r) {
@@ -1788,6 +1858,8 @@ picture{display:contents}
         } else if (v.src) {
           v.pause();
           box.classList.remove('playing');
+          // sound was given for this viewing — coming back to it shouldn't blare
+          if (box.hasAttribute('data-sound')) { v.muted = true; box.classList.remove('sound'); }
         }
       });
     }, { rootMargin: '160px 0px', threshold: 0.25 });
@@ -1803,6 +1875,21 @@ picture{display:contents}
     if (!video || video.hasAttribute('controls')) { return; }
     box.addEventListener('click', function () {
       var v = attach(box);
+      // A reel that plays by itself: the click is for its sound, not a pause —
+      // it is already moving, and stopping it would read as broken. If the
+      // browser refused to autoplay it, the same click starts it, with sound.
+      if (box.hasAttribute('data-sound')) {
+        if (v.paused) {
+          v.muted = false;
+          var ps = v.play();
+          if (ps && ps.catch) { ps.catch(function () {}); }
+          box.classList.add('playing');
+        } else {
+          v.muted = !v.muted;
+        }
+        box.classList.toggle('sound', !v.muted);
+        return;
+      }
       if (v.paused) {
         var p = v.play();
         if (p && p.catch) { p.catch(function () {}); }
@@ -1946,6 +2033,9 @@ picture{display:contents}
        properties Google requires for a video rich result. */
     var SHOT_ON = {
       // 'shalom-aba': '2025-11-04',
+      'abba-hotel': '2026-09-02',
+      'amrodent': '2026-09-03',
+      'dor-shemer-v2': '2026-09-10',
     };
     var FALLBACK_DATE = '2026-08-15';
 

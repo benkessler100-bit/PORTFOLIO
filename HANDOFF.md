@@ -43,16 +43,17 @@ then diverged where his content demanded it.
 | Statement | The single green band on the page |
 | Profile | Photo card + film credits + commercial + education + tools + contact |
 | Films | 5 shorts, each with real credits as pill tags, + Personal Projects |
-| Brand Films | Racing, Master Grill/Malka, Event Planner, Fashion stills |
-| Music & Live | Dan Odiz, Dor Shemer, Maya + live stills |
-| Stills | Portrait and Travel, both justified galleries |
+| Brand Films | Racing, AMRODENT, Master Grill/Malka/Abba Hotel (three verticals), Event Planner, Fashion stills (justified) |
+| Music & Live | Dor Shemer (Sep 2026 re-edit), Dan Odiz, Maya + live stills |
+| Stills | Portrait, Travel and Real Estate, all justified galleries |
 | Brands | 27 client logos as two opposing infinite marquees |
 | Contact | Full-bleed travel frame + contact links |
 
 **Section order is Chen's, not chronological, and he asked for it explicitly:**
 - Films: **Lottem → Shalom Aba → Kaktusim → Ot Kayin → Erachim U'Medaliot**
-- Music: **Dan Odiz → Dor Shemer → Maya**
-- Brand: **Racing → Master Grill/Malka → Event Planner**
+- Music: **Dor Shemer → Dan Odiz → Maya** (Dor Shemer moved to the top, Sep 2026)
+- Brand: **Racing → AMRODENT → Master Grill/Malka/Abba Hotel → Event Planner → Fashion**
+- Stills: **Portrait → Travel → Real Estate** ("relatively at the end", his words)
 
 Assets: **~663MB** in `assets/v3/` — 23 videos, 9 portraits, 60 travel stills,
 28 logos, plus fashion/food/live/bts/film stills.
@@ -76,7 +77,9 @@ NEW PORTFOLIO/
   SHOWS - LIve - Music/   clips, dance, live stills
   TRAVEL/                 58 stills + 4 clips (3 Mongolia drone, 1 Japan)
   cinema/                 Short Movies, bts, Personal projects
-  סרטי תדמית/              brand films
+  סרטי תדמית/              brand films (AMRODENT + ABBA HOTEL added Sep 2026 —
+                          the site uses `AMRODENT - NO SUB.mp4`, Chen's call)
+  REAL ESTATE/            hotel + clinic interiors (added Sep 2026)
   HERO REFERNCE/          screen recording of the Behance hero
 ```
 
@@ -100,7 +103,8 @@ You rarely edit markup by hand. Grids are declared like this:
 | `data-vid="name\|Label,name\|Label"` | a grid of players |
 | `data-vid="name\|Label\|1.7778"` | third field = that clip's true aspect ratio |
 | `data-shots="folder/prefix\|1:0.667,4:1.5"` | justified gallery, `index:ratio` pairs |
-| `data-autoplay="always"` | this grid autoplays below the 760px cutoff too |
+| `data-autoplay="always"` | this grid autoplays below the 760px cutoff too (works on a single `.vid` as well) |
+| `data-sound` on a `.vid` | autoplays **muted**; a click toggles the sound instead of pausing, and it re-mutes when scrolled away. Used by all three brand verticals (Master Grill, Malka, Abba Hotel) under a grid carrying `data-autoplay="always"` — Chen asked for exactly this, so Master Grill gave up its native controls. |
 
 So adding work usually means editing **one attribute**.
 
@@ -114,8 +118,15 @@ So adding work usually means editing **one attribute**.
    row lands at one height with nothing cropped.
 
 3. **`.justg`** — a **real justified gallery**, laid out in JS (`layoutJustified`).
-   Used for Portrait and Travel, whose frames run 0.667 → 2.0. It groups frames into
+   Used for Portrait, Travel, Fashion and Real Estate. It groups frames into
    rows, then sets exact pixel widths so every row spans the full width.
+   A leftover tail is folded into the row above — **unless** that would take the
+   row below 75% of the target height, in which case the last two rows are
+   re-split into the most even pair. See the trap in §5.
+
+   Chen's rule (Sep 2026): **when adding to an existing grid, keep it dynamic.**
+   Fashion used to be a plain `g3` cropped to 3:4; it became a `justg` when the
+   Money Tree frames went in.
 
 ### Language — English / Hebrew, added 16 Aug 2026
 The toggle sits in the hero bar. There is still **one HTML file**; Hebrew is
@@ -198,6 +209,12 @@ type and sub-40px tap targets. Run it at 320 / 375 / 768 / 1440.
 - **Grid items with `grid-row: span N` against fixed `grid-auto-rows` overflow their
   track** when content has no fixed aspect ratio — with `dense` packing the overflow
   lands on top of later items. This was the "images on top of each other" bug.
+- **Folding a long tail into the row above crushes it.** Every justified row closes
+  once it reaches the target height, and the leftover used to be folded in
+  unconditionally. With a tail of 3–4 frames that made one row of 9–10 — Portrait
+  sat live as a single 140px strip at 1440, and Fashion came out 168px. The fold
+  now only happens when the result stays ≥75% of target; otherwise the pair is
+  re-split. Check row heights at 1440, 768 and 375 after any `data-shots` change.
 - **Class-name collisions.** The loading screen's inner `.bar` inherited the top nav's
   `.bar` padding and rendered as a thick block. Renamed `.lbar`.
 - **`python -m http.server` ignores Range**, so video seeking is dead locally and it
@@ -312,9 +329,10 @@ reason. Two things to know about that:
 - **A tagged tile must not read the heading's runtime.** Tiles carrying a `.tag`
   are separate clips under a shared heading; before this was fixed, Moonlighting
   inherited Maya's 0:31. Only an article's main player reads the `.lat`.
-- **`uploadDate` is the site's publish date for all of them.** Real production
+- **`uploadDate` is the site's publish date for most of them.** Real production
   dates go in the `SHOT_ON` map at the top of that block, keyed by file stem —
-  one line each. It is one of the four properties Google *requires* for a video
+  one line each. The Sep 2026 additions (`abba-hotel`, `amrodent`,
+  `dor-shemer-v2`) carry their export dates. It is one of the four properties Google *requires* for a video
   rich result, so real dates are worth collecting from Chen.
 
 Fonts load non-blocking (`media="print"` promoted on load, with a `<noscript>`
@@ -361,7 +379,13 @@ Still outstanding, and needing Chen or the AWS console:
    for one raw/LOG still and it is about fifteen minutes of work.
 4. **`portfolio.html` and `v2/`** sit untracked in the working directory. Leftovers from
    earlier sessions, not live, never committed. Probably deletable — ask.
-5. **`assets/v3/img/camera-rig.png`** is the current hero. Earlier alternatives are gone
+5. **No ABBA / AMRODENT client logos.** Neither is in `BRANDS I WORKED WITH/`, so
+   their articles have no client chip and the marquee does not include them. If Chen
+   drops PNGs there, run `logos.py` and add the chips.
+6. **Dor Shemer is served as `dor-shemer-v2.mp4`.** The original cut was removed from
+   the tree (Sep 2026) and its master is gone from the drive; the new slug exists so
+   no cache can serve the old edit.
+7. **`assets/v3/img/camera-rig.png`** is the current hero. Earlier alternatives are gone
    from the tree but recoverable from history if he wants the photographed BTS rig back.
 
 ---

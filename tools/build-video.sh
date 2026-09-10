@@ -39,9 +39,12 @@ enc "$SRC/cinema/Short Movies /Short Doco - FILM EDITOR DIRECTOR SCRIPT/לוטם
 enc "$SRC/סרטי תדמית/EVENT PLANNER.mp4" event-planner "$W16" crf:25 12
 enc "$SRC/סרטי תדמית/MASTER GRILL MAN CHEF.mp4" grill-chef "$V" crf:25 10
 enc "$SRC/סרטי תדמית/RACING CHAMPIONSHIP.mp4" racing-championship "$W16" crf:25 6
+enc "$SRC/סרטי תדמית/AMRODENT - NO SUB.mp4" amrodent "$W16" crf:25 46
+enc "$SRC/סרטי תדמית/ABBA HOTEL.mp4" abba-hotel "$V" crf:26 4
 
 # ---- music, live, dance ----
-enc "$SRC/SHOWS - LIve - Music/קליפים וטיזרים לשירים/דור שמר - תמונה בלי שם.mp4" dor-shemer "$W16" crf:27 25
+# Sep 2026 re-edit replaced the original cut; new slug so caches can't serve the old one
+enc "$SRC/SHOWS - LIve - Music/קליפים וטיזרים לשירים/דור שמר תמונה בלי שם.mp4" dor-shemer-v2 "$W16" crf:27 196
 enc "$SRC/SHOWS - LIve - Music/קליפים וטיזרים לשירים/מאיה כביסה מלוכלת  REEL COLOR _V1-0006.mp4" maya-reel "$V" crf:25 5
 enc "$SRC/SHOWS - LIve - Music/קליפים וטיזרים לשירים/מאיה כביסה מלוכלת COLOR _V1-0001.mp4" maya-wide "$W16" crf:25 5
 enc "$SRC/SHOWS - LIve - Music/קליפים וטיזרים לשירים/MOONLIGHTING V1.mp4" moonlighting "$V" crf:25 8
