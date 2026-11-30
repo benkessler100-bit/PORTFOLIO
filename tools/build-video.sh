@@ -34,6 +34,9 @@ enc "$SRC/cinema/Short Movies /ערכים ומדליות - EDITOR COLORGRADING S
 enc "$SRC/cinema/Short Movies /אות קין - COLORGRADING/אות קין - צביעה חן.mp4" ot-kayin "$W" 1300k 45
 enc "$SRC/cinema/Short Movies /קקטוסים - CAMERA CHIEF COLORGRADING/KAKTUSES FINAL CUT AND SUB.mp4" kaktusim "$W" 1500k 40
 enc "$SRC/cinema/Short Movies /Short Doco - FILM EDITOR DIRECTOR SCRIPT/לוטם - דוקו.mp4" lottem-doco "$W" 2200k 30
+# Nov 2026. Chen pointed at the Extreme SSD for this one, not NEW PORTFOLIO —
+# the Sam Spiegel project folder is where the master lives. Graded export, no subs.
+enc "/Volumes/Extreme SSD/Sam Spigel/חן - רוני 3> נוב׳ 26/רוני - חן קסלר נק׳ מבט נוב 26.mp4" roni "$W" 2200k 80
 
 # ---- brand / corporate films ----
 enc "$SRC/סרטי תדמית/EVENT PLANNER.mp4" event-planner "$W16" crf:25 12

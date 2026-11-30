@@ -89,6 +89,14 @@ NEW PORTFOLIO/
    `שלום, אבא - CAMERA CHIEF COLOR GRADING SOUND DESIGN`. Use those. Do not guess roles.
 2. Everything is a **4K master** (single files up to 6GB). It all needs transcoding.
 
+**Exception, Nov 2026 — `רוני ♥`.** Chen pointed at a different drive for this one:
+`/Volumes/Extreme SSD/Sam Spigel/חן - רוני 3> נוב׳ 26/`, the Sam Spiegel project
+folder, which holds the Resolve project, SRC day folders and SFX alongside four
+exports. The one he chose is `רוני - חן קסלר נק׳ מבט נוב 26.mp4` (1.6GB, 22 Nov) —
+**not** the newer, heavier `רוני פחות אדום.mp4` (2.0GB, 23 Nov), which is a later
+grade pass he did not pick. Ask before assuming the newest export is the one.
+No burned-in subtitles. `build-video.sh` carries the absolute path.
+
 ---
 
 ## 4. How the page is built
