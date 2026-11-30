@@ -124,6 +124,17 @@ So adding work usually means editing **one attribute**.
    row below 75% of the target height, in which case the last two rows are
    re-split into the most even pair. See the trap in §5.
 
+   **Frame galleries (Sep 2026):** every wide player except Travel carries a
+   4-frame `g4` row straight under it — `film-*/`, `brand-*/`, `music-*/` folders,
+   same pattern as Shalom Aba and Ot Kayin. Frames were picked by shot-detecting
+   the web encode, scoring each shot (sharpness, saturation, exposure), then
+   choosing by eye and pulling the chosen timestamps from the 4K masters.
+   **Check every frame's lower third for burned-in Hebrew subtitles** — Lottem
+   and Kaktusim are subtitled, and automatic detection misses them. Maya's teaser
+   has no gallery on purpose: it is one locked-off shot, so four frames look
+   identical. `BALANCE V3.mp4` needs output seeking (`-i … -ss`); input seeking
+   lands on a white frame.
+
    Chen's rule (Sep 2026): **when adding to an existing grid, keep it dynamic.**
    Fashion used to be a plain `g3` cropped to 3:4; it became a `justg` when the
    Money Tree frames went in.
